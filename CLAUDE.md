@@ -59,6 +59,16 @@
 - **Конфигурация**: единый `AppConfig(BaseSettings)` с `env_prefix` и `.env`
 - Приоритеты: надежность > экономия токенов > поддерживаемость > скорость
 
+## Git-коммиты
+
+Формат сообщений определён в `.gitmessage`. Правила:
+
+- Формат: `[<tag>] <subject>` (макс. 72 символа)
+- Теги: `feature`, `fix`, `refactor`, `style`, `doc`, `test`, `version`, `hack`, `wip`, `perf`, `build`
+- Можно комбинировать: `[fix][build] Fix dependency resolution`
+- Subject — imperative mood, с заглавной буквы, без точки в конце
+- Body (опционально) — что и почему, не как; отделять пустой строкой от subject
+
 ## Команды для разработки
 
 ```bash

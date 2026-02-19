@@ -1,0 +1,53 @@
+# Please read and use [this guideline](https://gist.github.com/robertpainsi/b632364184e70900af4ab688decf6f53)
+# and tags list below
+
+# --- COMMIT BEGIN ---
+# [<tag>] (If applied, this commit will...) <subject> (Max 72 char)
+# |<----   Preferably using up to 72 chars   --->|
+# Example:
+# [feature] Implement automated commit messages
+# ⬇⬇⬇ Write head here ⬇⬇⬇
+
+
+# (Semi-Optional) Explain why this change is being made,
+# If it applied, then
+# |<----   Try To Limit Each Line to a Maximum Of 72 Characters   ---->|
+# ⬇⬇⬇ Write body here ⬇⬇⬇
+
+
+# (Optional) Add some details if it is needed
+# May be like a bullet list
+# ⬇⬇⬇ Write details here ⬇⬇⬇
+
+
+# (Semi-Optional) Provide links or keys to any relevant items, task
+# articles or other resources
+# Example:
+# Azure task #13084
+# ⬇⬇⬇ Write reference here ⬇⬇⬇
+
+
+# --- COMMIT END ---
+
+# ---------------------------------------------------------------------
+# Tag can be
+#    feature  (new feature)
+#    fix      (bug fix)
+#    refactor (refactoring code)
+#    style    (formatting, missing semi colons, etc; no code change)
+#    doc      (changes to documentation)
+#    test     (adding or refactoring tests; no production code change)
+#    version  (version bump/new release; no production code change)
+#    hack     (Temporary fix to make things move forward; please avoid it)
+#    wip      (Work In Progress; for intermediate commits to keep patches reasonably sized)
+#    perf     (Optimization and performance)
+#    build    (Build config)
+# Note: Multiple tags can be combined, e.g. [fix][verision] Fix issue X with methodhandles
+# ---------------------------------------------------------------------
+# Remember to:
+#   * Capitalize the subject line
+#   * Use the imperative mood in the subject line
+#   * Do not end the subject line with a period
+#   * Separate subject from body with a blank line
+#   * Use the body to explain what and why vs. how
+#   * Can use multiple lines with "-" or "*" for bullet points in body
