@@ -53,6 +53,41 @@
 - Пользовательский ввод только в user message, не в system prompt
 - Санитизация: фильтрация prompt injection паттернов, ограничение длины
 
+## Обработка ошибок
+
+- **Доменные исключения**: иерархия от `YTSummarizerError` — `TranscriptError`, `LLMError`, `ValidationError`, `CacheError`
+- **Fail fast**: валидация входных данных (Pydantic) до любой сетевой активности
+- **Graceful degradation**: при ошибке отдельного чанка — retry, при исчерпании retry — понятная ошибка с контекстом
+- **Exit codes**: `0` — успех, `1` — ошибка входных данных, `2` — ошибка API
+- **Не подавлять исключения**: никаких bare `except:` или `except Exception: pass`
+
+## Observability (логирование и диагностика)
+
+- **structlog** — единственный инструмент логирования; `print()` запрещён
+- **Уровни логов**: `DEBUG` — детали chunking, промпты; `INFO` — основной flow (URL, модель, cached, token_usage); `WARNING` — retry, fallback; `ERROR` — неуспешные операции
+- **Обязательный контекст** в каждом лог-событии: `video_id`, `model_name`, `step` (fetch/chunk/summarize/export)
+- **Маскирование секретов**: API-ключи никогда не попадают в логи
+- **Метрики в выводе**: `token_usage` (input/output токены), `duration_ms`, `chunks_count`, `cached`
+
+## CI/CD
+
+- **Pre-commit hooks** — обязательны локально: `uv run pre-commit install`
+- **CI pipeline** (GitHub Actions) — запускается на каждый push и PR:
+  1. `uv sync` — установка зависимостей
+  2. `uv run ruff check src/ tests/` — линтинг
+  3. `uv run ruff format --check src/ tests/` — проверка форматирования
+  4. `uv run mypy src/` — проверка типов
+  5. `uv run pytest tests/unit/ --cov=src --cov-fail-under=80` — unit-тесты с покрытием
+- **Integration-тесты** — запускаются отдельно, только вручную или по расписанию (требуют API-ключи)
+- **Merge в master** — только через PR после прохождения всех проверок
+
+## Стратегия ветвления
+
+- **Trunk-based development**: короткоживущие feature-ветки от `master`
+- Формат имён веток: `feature/<описание>`, `fix/<описание>`, `refactor/<описание>`
+- Ветка живёт не дольше нескольких дней; частые мержи в `master`
+- Squash merge при вливании PR — чистая история коммитов
+
 ## Архитектурные принципы
 
 - **Разделение ответственности**: не смешивать получение данных, LLM-вызов и форматирование
@@ -69,6 +104,13 @@
 - Subject — imperative mood, с заглавной буквы, без точки в конце
 - Body (опционально) — что и почему, не как; отделять пустой строкой от subject
 
+## Документация
+
+- **Docstrings** — обязательны для всех публичных классов и методов (формат Google-style)
+- **CHANGELOG.md** — обновлять при каждом значимом изменении (Keep a Changelog)
+- **docs/** — требования (SRS), архитектурные решения (ADR), схемы
+- Внутренний код (private) документируется только если логика неочевидна
+
 ## Команды для разработки
 
 ```bash
@@ -77,6 +119,7 @@ uv run ruff check src/ tests/                    # Линтинг
 uv run ruff format src/ tests/                   # Форматирование
 uv run mypy src/                                 # Проверка типов
 uv run pytest tests/unit/                        # Unit-тесты
+uv run pytest tests/unit/ --cov=src --cov-fail-under=80  # Unit-тесты с покрытием
 uv run pytest tests/integration/ -m integration  # Integration-тесты
 uv run pre-commit run --all-files                # Все pre-commit хуки
 ```
